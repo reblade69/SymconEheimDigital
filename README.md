@@ -1,5 +1,8 @@
 # SymconEheimDigital
 
+> [!CAUTION]
+> **Vor der Installation unbedingt ein Backup des Symcon-Systems erstellen!**
+
 **Deutsch** | [English](README.en.md)
 
 IP-Symcon-Modul für **EHEIM Digital**: zeigt Filter, Licht, Heizer und weitere Geräte aus dem EHEIM-WLAN in Symcon an und schaltet sie. Lokal im Heimnetz, **ohne Cloud und ohne Zugangsdaten**.

@@ -1,5 +1,8 @@
 # SymconEheimDigital
 
+> [!CAUTION]
+> **Always back up your Symcon system before installing!**
+
 [Deutsch](README.md) | **English**
 
 IP-Symcon module for **EHEIM Digital**: shows filters, lights, heaters and other devices from the EHEIM Wi-Fi network in Symcon and controls them. Local network only, **no cloud, no credentials**.
