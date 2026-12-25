@@ -140,6 +140,7 @@ Selbsttest ohne Symcon: `php tests/run.php`
 
 | Version | Änderung |
 |---|---|
+| 1.1.1 | Link zur Dokumentation in `module.json` ergänzt, sonst keine Änderung. |
 | 1.1 | Der Konfigurator ändert den WebSocket Client nicht mehr selbst. Er gibt die Adresse vor, übernommen wird sie dort von Hand. Bestehende Einrichtungen laufen unverändert weiter. |
 | 1.0 | Erste Version |
 
