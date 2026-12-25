@@ -1,0 +1,11 @@
+{
+    "id": "{389D8FB6-ADF2-4A6E-ABE0-7903A4B369DB}",
+    "name": "EheimDigitalDevice",
+    "type": 3,
+    "vendor": "EHEIM",
+    "aliases": ["EHEIM Digital Gerät"],
+    "parentRequirements": ["{79827379-F36E-4ADA-8A95-5F8D1DC92FA9}"],
+    "childRequirements": [],
+    "implemented": ["{018EF6B5-AB94-40C6-AA53-46943E824ACF}"],
+    "prefix": "EHEIM"
+}

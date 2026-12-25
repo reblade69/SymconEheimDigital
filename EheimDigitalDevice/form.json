@@ -1,0 +1,48 @@
+{
+    "elements": [
+        {
+            "type": "ValidationTextBox",
+            "name": "MAC",
+            "caption": "MAC-Adresse"
+        },
+        {
+            "type": "Select",
+            "name": "DeviceType",
+            "caption": "Gerätetyp",
+            "options": [
+                { "caption": "bitte wählen", "value": 0 },
+                { "caption": "LEDcontrol+", "value": 3 },
+                { "caption": "LEDcontrol+e", "value": 15 },
+                { "caption": "RGBcontrol+e", "value": 16 },
+                { "caption": "classicLEDcontrol+e", "value": 17 },
+                { "caption": "professionel 5e", "value": 4 },
+                { "caption": "classicVARIO+e", "value": 18 },
+                { "caption": "compactON", "value": 20 },
+                { "caption": "thermocontrol+e", "value": 5 },
+                { "caption": "climacontrol+", "value": 7 },
+                { "caption": "pHcontrol+e", "value": 9 },
+                { "caption": "reeflexUV+e", "value": 11 },
+                { "caption": "autofeeder+", "value": 6 },
+                { "caption": "aquaAlert+e", "value": 19 }
+            ]
+        },
+        {
+            "type": "NumberSpinner",
+            "name": "Interval",
+            "caption": "Abfrage alle",
+            "suffix": "Sekunden",
+            "minimum": 10
+        }
+    ],
+    "actions": [
+        {
+            "type": "Button",
+            "caption": "Jetzt abfragen",
+            "onClick": "EHEIM_RequestUpdate($id);"
+        }
+    ],
+    "status": [
+        { "code": 102, "icon": "active", "caption": "Gerät eingerichtet" },
+        { "code": 104, "icon": "inactive", "caption": "Bitte MAC-Adresse und Gerätetyp angeben (am einfachsten über den EHEIM Digital Konfigurator)" }
+    ]
+}
