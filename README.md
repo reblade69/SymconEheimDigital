@@ -17,6 +17,7 @@ IP-Symcon-Modul für **EHEIM Digital**: zeigt Filter, Licht, Heizer und weitere 
 7. [PHP-Befehle](#php-befehle)
 8. [Fehlersuche](#fehlersuche)
 9. [Technik](#technik)
+10. [Haftungsausschluss](#haftungsausschluss)
 
 ---
 
@@ -24,7 +25,7 @@ IP-Symcon-Modul für **EHEIM Digital**: zeigt Filter, Licht, Heizer und weitere 
 
 | Gerät | Anzeigen | Schalten / Stellen | Stand |
 |---|---|---|---|
-| LEDcontrol+e | Kanäle, Betriebsart, Mondlicht, Wolken | ja | Protokoll am echten Gerät geprüft (Lesen, Kanäle, Betriebsart); Mondlicht und Wolken schalten **ungetestet** |
+| LEDcontrol+e | Kanäle, Betriebsart, Mondlicht, Wolken | ja | am echten Gerät getestet (Lesen, Licht an/aus, Betriebsart); Mondlicht und Wolken schalten **ungetestet** |
 | professionel 5e (350, 450, 600T, 700) | Durchfluss, Drehzahl, Betriebsart, Wartung | ja | Lesen am echten Gerät (450) geprüft, Schalten **ungetestet** |
 | LEDcontrol+, RGBcontrol+e, classicLEDcontrol+e | wie LEDcontrol+e | ja | **ungetestet** |
 | classicVARIO+e, compactON | Leistung, Betriebsart, Störung, Wartung | ja | **ungetestet** |
@@ -132,4 +133,18 @@ RequestAction($BetriebsartID, 1);
 
 Selbsttest ohne Symcon: `php tests/run.php`
 
-EHEIM ist eine Marke der EHEIM GmbH & Co. KG. Dieses Modul ist ein privates Projekt ohne Verbindung zu EHEIM.
+## Haftungsausschluss
+
+Die Nutzung dieses Moduls erfolgt **auf eigene Gefahr**. Die Software wird „wie besehen“ (*as is*)
+bereitgestellt, **ohne jede Gewährleistung oder Garantie**, weder ausdrücklich noch stillschweigend,
+insbesondere nicht für Funktionsfähigkeit, Fehlerfreiheit oder Eignung für einen bestimmten Zweck.
+
+Soweit gesetzlich zulässig, übernehmen die Autoren **keine Haftung** für Schäden jeglicher Art, die
+aus der Nutzung oder Nichtnutzung des Moduls entstehen – etwa Abstürze, Fehlfunktionen oder
+Datenverlust in IP-Symcon, Störungen oder Schäden an EHEIM-Geräten sowie Schäden am Aquarium, an Tieren
+und Pflanzen. Befehle an die Geräte (z. B. Filter, Heizer, Licht, Fütterung) werden ohne weitere
+Sicherheitsabfrage gesendet; Automationen für lebenswichtige Technik bitte immer überwachen. Bitte vor der
+Installation ein Backup der Symcon-Installation anlegen.
+
+Dies ist kein offizielles Produkt der EHEIM GmbH & Co. KG, der Symcon GmbH oder von Anthropic.
+Alle genannten Marken gehören ihren jeweiligen Inhabern.

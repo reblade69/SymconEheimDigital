@@ -17,6 +17,7 @@ IP-Symcon module for **EHEIM Digital**: shows filters, lights, heaters and other
 7. [PHP commands](#php-commands)
 8. [Troubleshooting](#troubleshooting)
 9. [Internals](#internals)
+10. [Disclaimer](#disclaimer)
 
 ---
 
@@ -24,7 +25,7 @@ IP-Symcon module for **EHEIM Digital**: shows filters, lights, heaters and other
 
 | Device | Shows | Control | State |
 |---|---|---|---|
-| LEDcontrol+e | channels, mode, moonlight, clouds | yes | protocol checked on a real device (reading, channels, mode); switching moonlight and clouds **untested** |
+| LEDcontrol+e | channels, mode, moonlight, clouds | yes | tested on a real device (reading, light on/off, mode); switching moonlight and clouds **untested** |
 | professionel 5e (350, 450, 600T, 700) | flow, pump speed, mode, service | yes | reading checked on a real device (450), control **untested** |
 | LEDcontrol+, RGBcontrol+e, classicLEDcontrol+e | same as LEDcontrol+e | yes | **untested** |
 | classicVARIO+e, compactON | power, mode, fault, service | yes | **untested** |
@@ -132,4 +133,18 @@ RequestAction($ModeID, 1);
 
 Self-test without Symcon: `php tests/run.php`
 
-EHEIM is a trademark of EHEIM GmbH & Co. KG. This is a private project and not affiliated with EHEIM.
+## Disclaimer
+
+Use this module **at your own risk**. The software is provided "as is", **without warranty of any
+kind**, express or implied, including but not limited to the warranties of merchantability, fitness
+for a particular purpose and non-infringement.
+
+To the extent permitted by law, the authors accept **no liability** for any damage arising from the
+use of, or inability to use, this module – such as crashes, malfunctions or data loss in IP-Symcon,
+disruptions of or damage to EHEIM devices, or harm to the aquarium, its animals and plants. Commands to
+the devices (e.g. filter, heater, light, feeding) are sent without further confirmation; always monitor
+automations that control life-supporting equipment. Please back up your Symcon installation before
+installing.
+
+This is not an official product of EHEIM GmbH & Co. KG, Symcon GmbH or Anthropic. All trademarks
+belong to their respective owners.
