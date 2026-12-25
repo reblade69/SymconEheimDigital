@@ -140,6 +140,7 @@ Self-test without Symcon: `php tests/run.php`
 
 | Version | Change |
 |---|---|
+| 1.1.1 | Added the documentation link to `module.json`, no other change. |
 | 1.1 | The configurator no longer changes the WebSocket Client itself. It provides the address, which you apply there. Existing setups keep running unchanged. |
 | 1.0 | First version |
 
