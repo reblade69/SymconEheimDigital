@@ -13,6 +13,8 @@ class EheimDigitalConfigurator extends IPSModule
     private const TX_GUID = '{79827379-F36E-4ADA-8A95-5F8D1DC92FA9}';
     private const DEVICE_GUID = '{389D8FB6-ADF2-4A6E-ABE0-7903A4B369DB}';
 
+    private const HOST_PATTERN = '/^[A-Za-z0-9.\-]+$/';
+
     private const TYPE_NAMES = [
         3  => 'LEDcontrol+',
         4  => 'professionel 5e',
@@ -47,19 +49,18 @@ class EheimDigitalConfigurator extends IPSModule
             $this->SetStatus(104);
             return;
         }
-        if (!preg_match('/^[A-Za-z0-9.\-]+$/', $host)) {
+        if (!preg_match(self::HOST_PATTERN, $host)) {
             $this->SetStatus(201);
             return;
         }
         $this->SetStatus(102);
+    }
 
-        $parent = IPS_GetInstance($this->InstanceID)['ConnectionID'];
-        $url = 'ws://' . $host . '/ws';
-        if ($parent > 0 && (IPS_GetProperty($parent, 'URL') !== $url || !IPS_GetProperty($parent, 'Active'))) {
-            IPS_SetProperty($parent, 'URL', $url);
-            IPS_SetProperty($parent, 'Active', true);
-            IPS_ApplyChanges($parent);
-        }
+    /** Symcon trägt die Adresse im WebSocket Client ein, der Benutzer übernimmt sie dort und schaltet ihn aktiv. */
+    public function GetConfigurationForParent()
+    {
+        $host = trim($this->ReadPropertyString('Host'));
+        return preg_match(self::HOST_PATTERN, $host) ? json_encode(['URL' => 'ws://' . $host . '/ws']) : '{}';
     }
 
     /** Fragt alle Geräte im EHEIM-Netz ab; die Antworten füllen die Liste. */
@@ -77,7 +78,8 @@ class EheimDigitalConfigurator extends IPSModule
     {
         $this->Search();
         $form = json_decode(file_get_contents(__DIR__ . '/form.json'), true);
-        $form['actions'][1]['values'] = $this->listValues();
+        $form['actions'][1]['objectID'] = IPS_GetInstance($this->InstanceID)['ConnectionID'];
+        $form['actions'][3]['values'] = $this->listValues();
         return json_encode($form);
     }
 

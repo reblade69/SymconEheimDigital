@@ -17,8 +17,9 @@ IP-Symcon module for **EHEIM Digital**: shows filters, lights, heaters and other
 7. [PHP commands](#php-commands)
 8. [Troubleshooting](#troubleshooting)
 9. [Internals](#internals)
-10. [Origin](#origin)
-11. [Disclaimer](#disclaimer)
+10. [Changes](#changes)
+11. [Origin](#origin)
+12. [Disclaimer](#disclaimer)
 
 ---
 
@@ -60,10 +61,11 @@ Update: click "Update" next to the entry in **Modules**.
 
 1. **Add object → Instance → "EHEIM Digital Konfigurator"**. The required WebSocket Client is created automatically; if its window opens, leave it empty and click OK.
 2. Enter the address of the master and apply.
-3. Click **Geräte suchen** (search devices). The list fills within a few seconds.
-4. Select the devices and click **Create**.
+3. Click **WebSocket Client öffnen** (open WebSocket Client). The address is already filled in there. Switch on **Active** and apply the changes.
+4. Back in the configurator, click **Geräte suchen** (search devices). The list fills within a few seconds.
+5. Select the devices and click **Create**.
 
-Each device creates its variables on the first response. The module's user interface and variable names are in German.
+Each device creates its variables on the first response. If the address of the master changes later, repeat steps 2 and 3. The module's user interface and variable names are in German.
 
 | Device instance field | Meaning |
 |---|---|
@@ -133,6 +135,13 @@ RequestAction($ModeID, 1);
 `EheimDigitalDevice` / `EheimDigitalConfigurator` → `WebSocket Client` → `ws://<master>/ws` → EHEIM mesh
 
 Self-test without Symcon: `php tests/run.php`
+
+## Changes
+
+| Version | Change |
+|---|---|
+| 1.1 | The configurator no longer changes the WebSocket Client itself. It provides the address, which you apply there. Existing setups keep running unchanged. |
+| 1.0 | First version |
 
 ## Origin
 

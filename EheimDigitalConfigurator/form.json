@@ -12,6 +12,15 @@
     ],
     "actions": [
         {
+            "type": "Label",
+            "caption": "Beim ersten Einrichten und nach einer neuen Adresse: WebSocket Client öffnen, „Aktiv“ einschalten und die Änderungen übernehmen."
+        },
+        {
+            "type": "OpenObjectButton",
+            "caption": "WebSocket Client öffnen",
+            "objectID": 0
+        },
+        {
             "type": "Button",
             "caption": "Geräte suchen",
             "onClick": "EHEIMC_Search($id);"
@@ -31,7 +40,7 @@
         }
     ],
     "status": [
-        { "code": 102, "icon": "active", "caption": "Verbindung eingerichtet" },
+        { "code": 102, "icon": "active", "caption": "Adresse eingetragen" },
         { "code": 104, "icon": "inactive", "caption": "Bitte die Adresse des EHEIM-Masters eintragen" },
         { "code": 201, "icon": "error", "caption": "Adresse ungültig: nur IP-Adresse oder Hostname, ohne http://" }
     ]
