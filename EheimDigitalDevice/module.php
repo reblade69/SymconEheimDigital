@@ -255,8 +255,9 @@ class EheimDigitalDevice extends IPSModule
         }
 
         $this->SetValue($Ident, $Value);
-        // Kurz danach nachfragen: die Anzeige soll zeigen, was das Gerät wirklich übernommen hat
-        $this->SetTimerInterval('Update', 2000);
+        // Kurz danach nachfragen: die Anzeige soll zeigen, was das Gerät wirklich übernommen hat.
+        // Der professionel 5e meldet filterActive erst einige Sekunden nach dem Schalten richtig.
+        $this->SetTimerInterval('Update', $Ident === 'Active' && $this->type() === self::FILTER_5E ? 15000 : 2000);
     }
 
     public function ReceiveData($JSONString)

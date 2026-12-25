@@ -27,7 +27,7 @@ IP-Symcon module for **EHEIM Digital**: shows filters, lights, heaters and other
 | Device | Shows | Control | State |
 |---|---|---|---|
 | LEDcontrol+e | channels, mode, moonlight, clouds | yes | tested on a real device (reading, light on/off, mode); switching moonlight and clouds **untested** |
-| professionel 5e (350, 450, 600T, 700) | flow, pump speed, mode, service | yes | reading checked on a real device (450), control **untested** |
+| professionel 5e (350, 450, 600T, 700) | flow, pump speed, mode, service | yes | tested on a real device (450): reading, pump on/off; setting flow, speed and mode **untested** |
 | LEDcontrol+, RGBcontrol+e, classicLEDcontrol+e | same as LEDcontrol+e | yes | **untested** |
 | classicVARIO+e, compactON | power, mode, fault, service | yes | **untested** |
 | thermocontrol+e | temperature, heating, alarm | yes | **untested** |
@@ -99,8 +99,8 @@ Every device also has **Online** (false after three polls in a row without a res
 
 - **Setting the light or a channel switches to manual mode.** Use "Betriebsart" to return to the day cycle.
 - **On the professionel 5e every setpoint switches to its mode:** flow → constant flow, pump speed → manual, bio values → bio.
-- **Switching the filter off is only a pause.** According to EHEIM the classicVARIO+e restarts by itself after 10 minutes at the latest. Use a switchable socket for longer periods.
-- The module asks again 2 seconds after switching. If the device did not accept a value, the display jumps back.
+- **Switching the filter off is only a pause.** The professionel 5e restarts by itself after 10 minutes (see the remaining off time), according to EHEIM so does the classicVARIO+e. Use a switchable socket for longer periods.
+- The module asks again 2 seconds after switching (professionel 5e on/off: 15 seconds). If the device did not accept a value, the display jumps back.
 - Schedules, pulse times, cloud details, acclimatisation and the feeding plan stay in the EHEIM web interface.
 - Temperatures are expected in °C. Do not switch the devices to Fahrenheit.
 - The WebSocket of EHEIM devices is not password protected. Do not expose the master to the internet.

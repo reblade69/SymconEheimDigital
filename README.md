@@ -27,7 +27,7 @@ IP-Symcon-Modul für **EHEIM Digital**: zeigt Filter, Licht, Heizer und weitere 
 | Gerät | Anzeigen | Schalten / Stellen | Stand |
 |---|---|---|---|
 | LEDcontrol+e | Kanäle, Betriebsart, Mondlicht, Wolken | ja | am echten Gerät getestet (Lesen, Licht an/aus, Betriebsart); Mondlicht und Wolken schalten **ungetestet** |
-| professionel 5e (350, 450, 600T, 700) | Durchfluss, Drehzahl, Betriebsart, Wartung | ja | Lesen am echten Gerät (450) geprüft, Schalten **ungetestet** |
+| professionel 5e (350, 450, 600T, 700) | Durchfluss, Drehzahl, Betriebsart, Wartung | ja | am echten Gerät (450) getestet (Lesen, Pumpe an/aus); Durchfluss, Drehzahl und Betriebsart stellen **ungetestet** |
 | LEDcontrol+, RGBcontrol+e, classicLEDcontrol+e | wie LEDcontrol+e | ja | **ungetestet** |
 | classicVARIO+e, compactON | Leistung, Betriebsart, Störung, Wartung | ja | **ungetestet** |
 | thermocontrol+e | Temperatur, Heizt, Alarm | ja | **ungetestet** |
@@ -99,8 +99,8 @@ Jedes Gerät hat zusätzlich **Online** (falsch, wenn drei Abfragen in Folge ohn
 
 - **Licht oder Kanal stellen schaltet auf „Manuell“.** Zurück in den Tagesverlauf geht es über „Betriebsart“.
 - **Beim professionel 5e schaltet jede Vorgabe in die passende Betriebsart:** Durchfluss → Konstanter Durchfluss, Drehzahl → Manuell, Bio-Werte → Bio.
-- **Filter aus ist nur eine Pause.** Laut EHEIM läuft der classicVARIO+e spätestens nach 10 Minuten von selbst wieder an. Für längeres Abschalten eine schaltbare Steckdose nehmen.
-- Nach dem Schalten fragt das Modul nach 2 Sekunden nach. Übernimmt das Gerät einen Wert nicht, springt die Anzeige zurück.
+- **Filter aus ist nur eine Pause.** Der professionel 5e läuft nach 10 Minuten von selbst wieder an („Aus: Restzeit“ zählt herunter), laut EHEIM auch der classicVARIO+e. Für längeres Abschalten eine schaltbare Steckdose nehmen.
+- Nach dem Schalten fragt das Modul nach 2 Sekunden nach (Filter professionel 5e an/aus: 15 Sekunden). Übernimmt das Gerät einen Wert nicht, springt die Anzeige zurück.
 - Zeitpläne, Pulszeiten, Wolken-Details, Eingewöhnung und Futterplan bleiben in der EHEIM-Oberfläche.
 - Temperaturen werden in °C erwartet. Geräte bitte nicht auf Fahrenheit stellen.
 - Der WebSocket der EHEIM-Geräte ist nicht durch ein Passwort geschützt. Den Master nicht aus dem Internet erreichbar machen.

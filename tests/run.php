@@ -136,6 +136,7 @@ check(val($d, 'Online') === true && val($d, 'Active') === true && val($d, 'Mode'
 check($GLOBALS['values'][$d->vars['Flow']][1] === 'EHEIM.Flow.76', 'Durchfluss in l/h');
 $d->RequestAction('Active', false);
 check(last($d) === ['title' => 'SET_FILTER_PUMP', 'to' => $mac, 'from' => 'USER', 'active' => 0], 'Filter aus');
+check($d->timers['Update'] === 15000, 'Nachfrage erst, wenn der Filter den neuen Zustand meldet');
 $d->RequestAction('NightFlow', 3);
 check(last($d) === ['title' => 'START_NOCTURNAL_MODE', 'to' => $mac, 'from' => 'USER', 'dfs_soll_day' => 10, 'dfs_soll_night' => 3, 'end_time_night_mode' => 480, 'start_time_night_mode' => 1080, 'sync' => '', 'partnerName' => ''], 'Bio Nacht');
 $d->RequestAction('ManualSpeed', 80);
