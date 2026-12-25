@@ -17,7 +17,8 @@ IP-Symcon module for **EHEIM Digital**: shows filters, lights, heaters and other
 7. [PHP commands](#php-commands)
 8. [Troubleshooting](#troubleshooting)
 9. [Internals](#internals)
-10. [Disclaimer](#disclaimer)
+10. [Origin](#origin)
+11. [Disclaimer](#disclaimer)
 
 ---
 
@@ -132,6 +133,12 @@ RequestAction($ModeID, 1);
 `EheimDigitalDevice` / `EheimDigitalConfigurator` → `WebSocket Client` → `ws://<master>/ws` → EHEIM mesh
 
 Self-test without Symcon: `php tests/run.php`
+
+## Origin
+
+This module was developed by Reblade together with **Claude** (AI assistant by Anthropic).
+Concept, testing on a real system and release are Reblade's; large parts of the code and documentation
+were written by Claude.
 
 ## Disclaimer
 

@@ -17,7 +17,8 @@ IP-Symcon-Modul für **EHEIM Digital**: zeigt Filter, Licht, Heizer und weitere 
 7. [PHP-Befehle](#php-befehle)
 8. [Fehlersuche](#fehlersuche)
 9. [Technik](#technik)
-10. [Haftungsausschluss](#haftungsausschluss)
+10. [Entstehung](#entstehung)
+11. [Haftungsausschluss](#haftungsausschluss)
 
 ---
 
@@ -132,6 +133,12 @@ RequestAction($BetriebsartID, 1);
 `EheimDigitalDevice` / `EheimDigitalConfigurator` → `WebSocket Client` → `ws://<Master>/ws` → EHEIM-Mesh
 
 Selbsttest ohne Symcon: `php tests/run.php`
+
+## Entstehung
+
+Dieses Modul wurde von Reblade gemeinsam mit **Claude** (KI-Assistent von Anthropic) entwickelt.
+Konzept, Tests auf dem eigenen System und Freigabe liegen bei Reblade; große Teile des Codes und der
+Dokumentation hat Claude geschrieben.
 
 ## Haftungsausschluss
 
