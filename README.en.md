@@ -52,6 +52,8 @@ Tip: give the master a fixed IP address in your router and use that one.
 
 ## Installation in Symcon
 
+> **Important:** Back up your Symcon system before installing.
+
 1. Open the console → **Core Instances → Modules → Add**
 2. Enter the address: `https://github.com/reblade69/SymconEheimDigital`
 

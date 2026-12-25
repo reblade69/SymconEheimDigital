@@ -52,6 +52,8 @@ Tipp: dem Master im Router eine feste IP-Adresse geben und diese verwenden.
 
 ## Installation in Symcon
 
+> **Wichtig:** Vor der Installation ein Backup des Symcon-Systems anlegen.
+
 1. Konsole öffnen → **Kern Instanzen → Modules → Hinzufügen**
 2. Adresse eintragen: `https://github.com/reblade69/SymconEheimDigital`
 
