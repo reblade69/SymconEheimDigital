@@ -14,7 +14,6 @@ set_error_handler(static function (int $n, string $t, string $f, int $l): bool {
 
 $profiles = [];
 $values = [];
-$parentProps = ['URL' => '', 'Active' => false];
 
 class IPSModule
 {
@@ -66,9 +65,7 @@ function IPS_SetVariableProfileDigits($n, $d) {}
 function IPS_SetVariableProfileValues($n, $min, $max, $s) { $GLOBALS['profiles'][$n]['MinValue'] = $min; $GLOBALS['profiles'][$n]['MaxValue'] = $max; }
 function IPS_GetVariableProfile($n) { return $GLOBALS['profiles'][$n] ?? ['Associations' => [], 'MinValue' => 0, 'MaxValue' => 100]; }
 function IPS_GetInstance($id) { return ['ConnectionID' => 5]; }
-function IPS_GetProperty($id, $n) { return $id === 5 ? $GLOBALS['parentProps'][$n] : 'AA:BB:CC:00:00:01'; }
-function IPS_SetProperty($id, $n, $v) { $GLOBALS['parentProps'][$n] = $v; }
-function IPS_ApplyChanges($id) {}
+function IPS_GetProperty($id, $n) { return 'AA:BB:CC:00:00:01'; }
 function IPS_GetInstanceListByModuleID($g) { return [77]; }
 function IPS_GetName($id) { return 'X'; }
 
@@ -223,14 +220,14 @@ $k->ApplyChanges();
 check($k->status === 104, 'ohne Adresse inaktiv');
 $k->props['Host'] = 'http://x/';
 $k->ApplyChanges();
-check($k->status === 201, 'ungültige Adresse');
+check($k->status === 201 && $k->GetConfigurationForParent() === '{}', 'ungültige Adresse');
 $k->props['Host'] = 'eheimdigital.local';
 $k->ApplyChanges();
-check($k->status === 102 && $parentProps === ['URL' => 'ws://eheimdigital.local/ws', 'Active' => true], 'WebSocket Client eingerichtet');
+check($k->status === 102 && json_decode($k->GetConfigurationForParent(), true) === ['URL' => 'ws://eheimdigital.local/ws'], 'Adresse für den WebSocket Client');
 receive($k, ['title' => 'MESH_NETWORK', 'from' => $mac, 'to' => 'USER', 'clientList' => ['AA:BB:CC:00:00:09']]);
 check(last($k) === ['title' => 'GET_USRDTA', 'to' => 'AA:BB:CC:00:00:09', 'from' => 'USER'], 'unbekannter Mesh-Teilnehmer abgefragt');
 receive($k, [['title' => 'USRDTA', 'from' => $mac, 'name' => 'Außenfilter', 'version' => 4], ['title' => 'USRDTA', 'from' => 'AA:BB:CC:00:00:09', 'name' => 'Pumpe', 'version' => 14]]);
-$rows = json_decode($k->GetConfigurationForm(), true)['actions'][1]['values'];
+$rows = json_decode($k->GetConfigurationForm(), true)['actions'][3]['values'];
 check(count($rows) === 2 && $rows[0]['Name'] === 'Außenfilter' && $rows[0]['instanceID'] === 77 && $rows[0]['create']['configuration'] === ['MAC' => $mac, 'DeviceType' => 4] && !isset($rows[1]['create']), 'Geräteliste');
 
 echo $fails ? "$fails von $total Prüfungen fehlgeschlagen\n" : "$total Prüfungen ok\n";
