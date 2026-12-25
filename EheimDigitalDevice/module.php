@@ -202,11 +202,9 @@ class EheimDigitalDevice extends IPSModule
         }
 
         $this->SetReceiveDataFilter('.*' . $mac . '.*');
-        $this->SetTimerInterval('Update', $this->interval());
+        // Erst kurz danach abfragen: beim Anlegen ist der WebSocket Client noch nicht verbunden
+        $this->SetTimerInterval('Update', 2000);
         $this->SetStatus(102);
-        if (IPS_GetKernelRunlevel() === KR_READY) {
-            $this->RequestUpdate();
-        }
     }
 
     /** Fragt den aktuellen Zustand ab. Dreimal ohne Antwort = offline. */

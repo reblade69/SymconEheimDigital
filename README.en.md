@@ -56,7 +56,7 @@ Update: click "Update" next to the entry in **Modules**.
 
 ## Setup
 
-1. **Add object → Instance → "EHEIM Digital Konfigurator"**. The required WebSocket Client is created automatically.
+1. **Add object → Instance → "EHEIM Digital Konfigurator"**. The required WebSocket Client is created automatically; if its window opens, leave it empty and click OK.
 2. Enter the address of the master and apply.
 3. Click **Geräte suchen** (search devices). The list fills within a few seconds.
 4. Select the devices and click **Create**.

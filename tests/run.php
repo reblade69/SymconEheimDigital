@@ -12,7 +12,6 @@ set_error_handler(static function (int $n, string $t, string $f, int $l): bool {
     throw new ErrorException($t, 0, $n, $f, $l);
 });
 
-const KR_READY = 10103;
 $profiles = [];
 $values = [];
 $parentProps = ['URL' => '', 'Active' => false];
@@ -66,7 +65,6 @@ function IPS_SetVariableProfileText($n, $p, $s) {}
 function IPS_SetVariableProfileDigits($n, $d) {}
 function IPS_SetVariableProfileValues($n, $min, $max, $s) { $GLOBALS['profiles'][$n]['MinValue'] = $min; $GLOBALS['profiles'][$n]['MaxValue'] = $max; }
 function IPS_GetVariableProfile($n) { return $GLOBALS['profiles'][$n] ?? ['Associations' => [], 'MinValue' => 0, 'MaxValue' => 100]; }
-function IPS_GetKernelRunlevel() { return KR_READY; }
 function IPS_GetInstance($id) { return ['ConnectionID' => 5]; }
 function IPS_GetProperty($id, $n) { return $id === 5 ? $GLOBALS['parentProps'][$n] : 'AA:BB:CC:00:00:01'; }
 function IPS_SetProperty($id, $n, $v) { $GLOBALS['parentProps'][$n] = $v; }
@@ -94,6 +92,8 @@ function device(int $type, string $mac = 'AA:BB:CC:00:00:01'): EheimDigitalDevic
     $d->Create();
     $d->props = ['MAC' => $mac, 'DeviceType' => $type, 'Interval' => 60];
     $d->ApplyChanges();
+    check($d->timers['Update'] === 2000, 'erste Abfrage kurz nach dem Anlegen');
+    $d->RequestUpdate();
     return $d;
 }
 function receive(IPSModule $d, array $msg): void

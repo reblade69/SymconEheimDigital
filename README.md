@@ -56,7 +56,7 @@ Update: in **Modules** beim Eintrag auf „Aktualisieren“ klicken.
 
 ## Einrichtung
 
-1. **Objekt hinzufügen → Instanz → „EHEIM Digital Konfigurator“**. Der zugehörige WebSocket Client wird automatisch mit angelegt.
+1. **Objekt hinzufügen → Instanz → „EHEIM Digital Konfigurator“**. Der zugehörige WebSocket Client wird automatisch mit angelegt; öffnet sich dessen Fenster, einfach leer mit OK bestätigen.
 2. Adresse des Masters eintragen und übernehmen.
 3. **Geräte suchen** klicken. Die Liste füllt sich nach wenigen Sekunden.
 4. Gewünschte Geräte markieren und **Erstellen** klicken.
